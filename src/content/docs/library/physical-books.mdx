@@ -23,7 +23,7 @@ Physical books live alongside your digital books in any library. They show up in
 | **Reader** | Built-in reader | Not applicable |
 | **Cover generation** | Extracted from file | Fetched via metadata or uploaded manually |
 | **Metadata fetch** | Automatic or manual | Manual entry, then fetchable via metadata providers |
-| **Badge** | Format badge (EPUB, PDF, etc.) | Purple **PHYSICAL** badge |
+| **Badge** | Format badge (EPUB, PDF, etc.) | **PHY** format badge |
 | **Shelves & Magic Shelves** | Supported | Supported |
 
 ---
@@ -67,7 +67,7 @@ The Authors and Categories fields suggest values from books already in your coll
 
 ### Step 3: View Your Book
 
-Once created, the physical book appears in the library alongside your digital books. It will display a purple **PHYSICAL** badge on the book card so you can easily tell it apart.
+Once created, the physical book appears in the library alongside your digital books with a **PHY** badge.
 
 You can edit its metadata, assign it to shelves, upload a cover image, or fetch metadata from online providers just like any other book.
 
@@ -79,9 +79,8 @@ If you have a large collection of physical books, adding them one by one can be 
 
 ### Step 1: Open the Import Dialog
 
-Right-click a library in the sidebar and select **Import ISBNs from...**.
+Right-click a library in the sidebar and select **Import ISBNs from File**.
 
-<DocsImage src={"/img/physical-books/isbn-import-menu"} alt={"Import ISBNs option in the library context menu"} />
 ### Step 2: Provide ISBNs
 
 You can either paste ISBNs directly or upload a file (`.txt`, `.csv`, `.tsv`). The dialog accepts both ISBN-10 and ISBN-13 formats. For CSV/TSV files, it auto-detects delimiters and headers.
@@ -117,7 +116,7 @@ You can create a Magic Shelf that automatically collects all your physical books
 {
   "field": "isPhysical",
   "operator": "equals",
-  "value": "true"
+  "value": true
 }
 ```
 
