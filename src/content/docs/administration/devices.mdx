@@ -16,7 +16,7 @@ Navigate to **Settings > Devices** to access this page.
 
 ## KOReader Sync
 
-Sync your reading progress between your KOReader device and Grimmory. When enabled, reading progress updates on your KOReader device are automatically reflected in Grimmory.
+Sync your reading progress both ways between KOReader and Grimmory's web reader.
 
 Requires the **KOReader Sync** permission.
 
@@ -25,8 +25,7 @@ Requires the **KOReader Sync** permission.
 
 | Setting | Description |
 |---------|-------------|
-| **Enable KOReader Sync** | Turns on synchronization. Only available after credentials are saved. |
-| **Sync reading progress with Grimmory eBook Reader** | Enables bidirectional sync between KOReader and Grimmory's built-in web reader. Progress is approximate and may update by chapter rather than exact page. |
+| **Enable KOReader Sync** | Turns on two-way progress sync between KOReader and Grimmory's web reader. Synced positions may align to the chapter rather than the exact page. |
 
 ### Credentials
 
@@ -36,7 +35,7 @@ Requires the **KOReader Sync** permission.
 | **KOReader Username** | Your username for authenticating with the sync service. |
 | **KOReader Password** | Your password (minimum 6 characters). |
 
-Click **Edit** to modify your credentials, then **Save** to persist them. The sync toggles are disabled until credentials are saved.
+Click **Edit** to modify your credentials, then **Save**. Sync can be enabled once credentials are saved.
 
 :::tip[Setting Up Your KOReader Device]
 On your KOReader device, go to **Tools > Progress sync > Custom sync server** and enter the API Path, Username, and Password shown on this page.
@@ -93,9 +92,9 @@ Requires the **Kobo Sync** permission.
 
 | Setting | Description |
 |---------|-------------|
-| **Enable Kobo Sync** | Turns on Kobo synchronization. Automatically creates a "Kobo" shelf in your library. Disabling deletes the Kobo shelf. |
-| **Two-Way Reading Progress Sync** | Enables bidirectional sync between Grimmory's web reader and your Kobo device. Due to different position formats, accuracy is best-effort and typically accurate to the chapter level. |
+| **Enable Kobo Sync** | Turns on Kobo synchronization and creates a "Kobo" shelf in your library. Disabling it removes the Kobo shelf. |
 | **Kobo Sync Token** | Your unique authentication token for the Kobo device. Keep this secure. Use the regenerate button if you need a new token (invalidates the previous one). |
+| **Kobo API Path** | Full Kobo sync URL (`api_endpoint`) ready to copy into your Kobo configuration file. |
 
 ### Reading Thresholds
 
@@ -121,7 +120,7 @@ These settings are only visible to admin users and affect all Kobo sync users on
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Convert to KEPUB** | On | Converts EPUB files to KEPUB format during sync. KEPUB enables enhanced Kobo features like better typography, reading statistics, and faster page turns. Conversion may fail for complex layouts. |
+| **Convert to KEPUB** | On | Converts EPUB files to KEPUB format during sync. This is required for two-way reading progress sync with Grimmory's web reader, and enables Kobo features like better typography, reading statistics, and faster page turns. Conversion may fail for complex layouts. |
 | **Conversion Size Limit** | 100 MB | Maximum file size for KEPUB conversion (1-250 MB). Books exceeding this limit sync as regular EPUB. Recommended: 50-100 MB for most libraries. |
 | **Force Enable Hyphenation** | Off | Forces hyphenation in converted books. Without this, hyphenation is only enabled when text alignment on the Kobo device is set to justified. |
 
@@ -144,8 +143,8 @@ KEPUB and CBX conversions take extra processing time. Large files or libraries w
 - The Devices page shows all three sections on a single scrollable page. Each section operates independently.
 - KOReader credentials are stored per user. Each user manages their own sync settings.
 - Kobo sync creates a dedicated "Kobo" shelf automatically. Add books to this shelf (or enable auto-add) to sync them to your device.
-- Hardcover sync is triggered automatically whenever KOReader progress is updated. There is no manual sync button.
-- Reading progress from KOReader and Kobo is stored separately, so both devices can be used independently.
+- Hardcover sync runs automatically whenever your reading progress updates in Grimmory. There is no manual sync button.
+- KOReader and Kobo progress are tracked separately (**KOReader Progress** and **Kobo Progress**), so both devices can be used independently.
 - Personal ratings set on Kobo sync into Grimmory on the next Kobo sync. Kobo ratings (1-5) are converted to Grimmory personal ratings (0-10). Existing Grimmory personal ratings are not pushed to Kobo.
 - KEPUB conversion uses the [kepubify](https://github.com/pgaskin/kepubify) tool and is handled server-side.
 - All device settings changes are reflected immediately without needing to restart the server.

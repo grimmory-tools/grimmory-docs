@@ -10,9 +10,9 @@ import DocsImage from '../../../components/DocsImage.astro';
 
 Kobo sync lets you send books from Grimmory to your Kobo eReader and sync reading activity between both systems.
 
-Reading progress sync is bidirectional, and personal ratings set on Kobo sync back to Grimmory. Your shelves and magic shelves also carry over as Kobo collections, so the organization you've built in Grimmory follows you to the device.
+Reading progress syncs both ways, and personal ratings set on Kobo sync back to Grimmory. Your shelves and magic shelves also carry over as Kobo collections, so the organization you've built in Grimmory follows you to the device.
 
-You control what gets synced through a dedicated Kobo shelf: add a book to the shelf and it appears on your device, remove it and it disappears on the next sync.
+You control what gets synced through a dedicated **Kobo** shelf, created when you enable Kobo sync. Add a book to the shelf and it appears on your device; remove it and it disappears on the next sync.
 
 :::note[Kobo Account Required]
 Your device must be signed in to a Kobo account for this integration to function. 
@@ -21,9 +21,9 @@ Your device must be signed in to a Kobo account for this integration to function
 The integration works by redirecting your Kobo's built-in sync to Grimmory instead of the Kobo Store. Your Kobo still functions normally (store purchases, firmware updates), but it also pulls books from your Grimmory library.
 
 :::note[File Format Support]
-Kobo sync supports **EPUB** files natively. **CBX** (CBZ/CBR/CB7) files can be converted to EPUB on the fly if enabled in app settings. **PDF** files are not supported.
+Kobo sync supports **EPUB** files natively. **CBX** (CBZ/CBR/CB7) files can be converted to EPUB on the fly if enabled in Kobo admin settings. **PDF** files are not supported.
 
-Admins can also enable automatic **EPUB to KePub conversion** in app settings, which adds Kobo-specific reading enhancements like better page stats and chapter navigation.
+**Convert to KEPUB** is enabled by default in Kobo admin settings. It adds Kobo reading stats and chapter navigation, and is required for two-way reading progress sync.
 :::
 
 ---
@@ -63,12 +63,12 @@ If you use Caddy, Traefik, or another reverse proxy, configure equivalent forwar
 
 ---
 
-## Step 1: Get Your API Token
+## Step 1: Enable Kobo Sync and Copy Your Sync URL
 
-Go to **Settings > Devices** in Grimmory and scroll down to **Kobo Sync Settings**. Your unique sync token is displayed there. Copy it.
+Go to **Settings > Devices** in Grimmory, scroll down to **Kobo Integration Configuration**, and turn on **Enable Kobo Sync**. Your **Kobo Sync Token** and full **Kobo API Path** appear there. Copy the **Kobo API Path**.
 
-<DocsImage src={"/img/kobo/device-settings"} alt={"Grimmory Settings > Devices page showing the Kobo Sync Token and Regenerate Token button"} />
-You can regenerate the token at any time with the **Regenerate Token** button, but you'll need to update the Kobo's config file afterward.
+<DocsImage src={"/img/kobo/device-settings"} alt={"Grimmory Settings > Devices page showing Kobo Integration Configuration with Enable Kobo Sync, Kobo Sync Token, and Kobo API Path"} />
+You can regenerate the token at any time with the refresh icon next to it, but you'll need to update the Kobo's config file afterward.
 
 :::note[Permissions]
 Admins have Kobo Sync enabled by default. Other users need the **Kobo Sync** permission granted by an admin (see [Granting Access to Other Users](#granting-access-to-other-users) below).
@@ -111,13 +111,13 @@ That's the only device-side configuration needed. From now on, when your Kobo sy
 
 With the Kobo configured, you control what appears on the device through the Kobo shelf in Grimmory.
 
-1. On any book card, click the three-dot menu and select **Assign Shelf**
-2. Check the **Kobo** shelf and save
+1. On any book card, open the book menu and choose **Add to Shelf**
+2. Check **Kobo**
 
-<DocsImage src={"/img/kobo/assign-shelf"} alt={"Book card context menu showing Assign Shelf option with shelf list"} />
+<DocsImage src={"/img/kobo/assign-shelf"} alt={"Book card menu showing Add to Shelf with the shelf list"} />
 3. Repeat for all books you want on the device. The Kobo shelf shows everything queued for sync.
 
-<DocsImage src={"/img/kobo/shelf-with-books"} alt={"Grimmory's Kobo shelf view showing 7 books ready to sync"} />
+<DocsImage src={"/img/kobo/shelf-with-books"} alt={"Grimmory's Kobo shelf view showing books ready to sync"} />
 4. On your Kobo, go to **My Books**, tap the sync icon in the top-right corner, and tap **Sync now**
 
 <DocsImage src={"/img/kobo/sync-button"} alt={"Kobo device showing the Sync complete dialog with Sync now button"} manual />
@@ -155,17 +155,17 @@ The book is removed from your Kobo shelf in Grimmory but stays in your library. 
 ### From Grimmory
 
 1. Go to your Kobo shelf
-2. Click the three-dot menu on the book and select **Assign Shelf**
-3. Uncheck the Kobo shelf and save
+2. Open the book menu and choose **Add to Shelf**
+3. Uncheck **Kobo**
 4. Sync your Kobo device to apply the change
 
 ---
 
 ## Reading Progress
 
-When you read a book on your Kobo, the reading progress syncs back to Grimmory. It appears on the book's detail page as a percentage labeled **Kobo Progress** with a progress indicator.
+When you read a book on your Kobo, the reading progress syncs back to Grimmory and appears on the book's detail page as **Kobo Progress**. Progress from Grimmory's web reader also syncs back to your Kobo on the next sync.
 
-<DocsImage src={"/img/kobo/synced-progress"} alt={"Book detail page showing Kobo Progress at 11% alongside other metadata"} />
+<DocsImage src={"/img/kobo/synced-progress"} alt={"Book detail page showing Kobo Progress at 62% alongside other metadata"} />
 Click the reset icon next to the progress to clear it in Grimmory. This does not affect the reading position on the device.
 
 ### Personal Ratings
@@ -203,6 +203,6 @@ Once granted, the user can find their own sync token in **Settings > Devices** a
 | Books not appearing on Kobo | Make sure the books are in your Kobo shelf, then trigger a sync on the device. Check that the `api_endpoint` in the config file is correct and reachable from the Kobo's network. |
 | Sync hangs or fails | If behind a reverse proxy, verify the proxy headers and buffer settings are configured (see above). The Kobo sends large headers that default buffer sizes will reject. |
 | "Store unavailable" on Kobo | The Kobo can't reach Grimmory. Check the URL in `api_endpoint`, make sure the port is accessible, and confirm HTTPS is working if you're using it. |
-| Reading progress not syncing back | Progress syncs during the next device sync. Make sure you trigger a sync on the Kobo after reading. |
+| Reading progress not syncing back | Progress syncs during the next device sync. Make sure you trigger a sync on the Kobo after reading, and confirm **Convert to KEPUB** is enabled in Kobo admin settings. |
 | PDF books not syncing | PDF is not supported for Kobo sync. Only EPUB (and optionally CBX with conversion) files are synced. |
 | Token changed, Kobo won't sync | If you regenerated your token, update the `api_endpoint` line in the Kobo's config file with the new token. |
