@@ -180,6 +180,35 @@ How it works:
 
 **Note:** Kobo ratings are converted by doubling the value (for example, 4 stars on Kobo becomes 8 in Grimmory).
 
+### Reading Sessions
+
+Grimmory can record your reading sessions on the Kobo (when you opened a book, how long you read and how far you got) and add them to your personal reading statistics. This is turned off by default.
+
+To turn it on:
+
+1. Go to **Settings > Devices**
+2. Under **Sync Configuration**, enable **Enable reading tracking**
+3. Tap **Sync now** on your Kobo so it picks up the change
+
+From then on the Kobo collects reading sessions and sends them to Grimmory during each sync. Grimmory keeps them and never forwards them to Kobo.
+
+:::caution[This also enables Google Analytics on the Kobo]
+The Kobo only records reading sessions when its analytics permission is granted. Grimmory grants that permission when you enable reading tracking, but the same permission also makes the Kobo send usage statistics to Google Analytics. These are sent directly from the device to `ssl.google-analytics.com`, so they never pass through Grimmory and Grimmory cannot stop them.
+
+If you do not want this, block `ssl.google-analytics.com` in one of these ways:
+
+- **DNS level:** Block the domain in your network's DNS filter, for example Pi-hole or AdGuard Home. This covers every device on your network, but not a Kobo that syncs on other Wi-Fi networks such as a hotel, train or café.
+- **On the Kobo itself:** Connect to your Kobo over SSH and add the following line to its `/etc/hosts` file. This works on any network, but a firmware update may reset the file.
+
+  ```
+  127.0.0.1 ssl.google-analytics.com
+  ```
+
+If you turn **Enable reading tracking** off again, Grimmory stops granting the permission and ignores any reading sessions the Kobo still sends. After the next sync the Kobo falls back to the privacy settings of your Kobo account.
+:::
+
+**Note:** The Kobo only records reading sessions while statistics tracking is on in the device settings. It is off in sideloaded mode and when parental controls are enabled.
+
 ---
 
 ## Granting Access to Other Users
