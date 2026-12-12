@@ -25,6 +25,8 @@ Open the library menu from either location:
 
 ## Available Actions
 
+**Edit Library**, **Auto Fetch Metadata**, **Custom Fetch Metadata**, **Find Duplicates**, and **Delete Library** are grouped under **Manage Library**.
+
 ### Edit Library
 
 Opens the same dialog used during creation, with all settings editable:
@@ -33,6 +35,7 @@ Opens the same dialog used during creation, with all settings editable:
 - Book folders (add or remove)
 - Watch Folders toggle
 - Metadata source
+- Organization mode
 - Format priority
 - Allowed formats
 
@@ -56,11 +59,11 @@ If Watch Folders is enabled and working, manual rescans are unnecessary. Use the
 
 ---
 
-### Refresh Books Metadata
+### Auto Fetch and Custom Fetch Metadata
 
-Re-fetches metadata for all books in the library from your configured online providers. Useful after setting up a new metadata source or when you want to bulk-update book information.
+Re-fetches metadata for all books in the library from your configured online providers (**Auto Fetch Metadata** uses your saved defaults; **Custom Fetch Metadata** lets you override options for that run). Useful after setting up a new metadata source or when you want to bulk-update book information.
 
-See [Metadata Configuration](/docs/metadata/metadata-fetch-configuration) for provider setup.
+See [Metadata Settings](/docs/metadata/metadata-settings/) for provider setup and [Fetch Configuration](/docs/metadata/metadata-fetch-configuration/) for field priorities.
 
 :::caution[Large Libraries]
 Metadata fetching for large libraries can take a while since it queries external APIs for each book. Consider running during off-hours.

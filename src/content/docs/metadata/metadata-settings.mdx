@@ -103,10 +103,11 @@ These providers require additional setup (API keys, region selection, or cookies
 | Provider | Configuration | Details |
 |----------|--------------|---------|
 | **Amazon** | Region, Cookie | Select your Amazon region from 19 available domains (amazon.com, amazon.de, amazon.co.uk, etc.). Providing your Amazon session cookie is optional but **highly recommended** as it unlocks richer book metadata and bypasses rate limits. See the [Amazon Cookie](/docs/metadata/amazon-cookie) guide. |
-| **Google Books** | Language Restriction, API Key | Optionally restrict results to a specific language (Dutch, English, French, German, Italian, Japanese, Polish, Portuguese, Spanish, Swedish). Providing a Google Books API key increases rate limits and improves reliability. |
+| **Google Books** | Language Restriction, API Key | Requires a Google Books API key to enable. Optionally restrict results to a specific language. |
 | **Hardcover** | API Token | Requires an API token from [hardcover.app/account/api](https://hardcover.app/account/api). See the [Hardcover API](/docs/metadata/hardcover-token) guide for setup instructions. |
-| **Comic Vine** | API Key | Requires a Comic Vine API key for accessing comic book and graphic novel metadata. |
+| **Comic Vine** | API Token | Requires a Comic Vine API token to enable. Provides comic book and graphic novel metadata. |
 | **Audible** | Region | Select your Audible region from 10 available domains (audible.com, audible.co.uk, audible.de, etc.) for audiobook-specific metadata. |
+| **Apple Books** | Region | Select your Apple Books storefront region for ebook and audiobook metadata. |
 
 ### Ready-to-Use Providers
 
@@ -114,10 +115,11 @@ These providers work out of the box with no additional configuration. Simply tog
 
 | Provider | Specialty |
 |----------|-----------|
+| **Open Library** | Broad open book catalog and identifiers |
 | **Goodreads** | Community ratings, series data, comprehensive genres |
 | **Douban** | Asian literature (Chinese, Japanese, Korean titles) |
-| **Lubimyczytac** | Polish literature and book ratings. See the [LubimyCzytac](/docs/metadata/lubimyczytac) guide. |
-| **Ranobedb** | Light novels and web novel metadata. See the [RanobeDB](/docs/metadata/ranobedb) guide. |
+| **Lubimyczytać** | Polish literature and book ratings. See the [Lubimyczytać](/docs/metadata/lubimyczytac/) guide. |
+| **RanobeDB** | Light novels and web novel metadata. See the [RanobeDB](/docs/metadata/ranobedb/) guide. |
 
 :::tip[Provider Availability]
 Enabling a provider here makes it available in the priority dropdowns on the [Fetch Configuration](/docs/metadata/metadata-fetch-configuration) page. After enabling a new provider, go to Metadata 2 to assign it a priority for the fields you want it to supply.
@@ -134,14 +136,17 @@ Each provider has its own set of unique fields that can be toggled individually:
 
 | Provider | Available Fields |
 |----------|-----------------|
-| **Amazon** | Amazon ASIN, Amazon Rating, Amazon Review Count |
+| **Open Library** | Open Library ID |
+| **Amazon** | Amazon ASIN, Amazon Rating, Amazon Rating Count |
+| **Goodreads** | Goodreads ID, Goodreads Rating, Goodreads Rating Count |
 | **Google Books** | Google Books ID |
-| **Goodreads** | Goodreads ID, Goodreads Rating, Goodreads Review Count |
-| **Hardcover** | Hardcover ID, Hardcover Book ID, Hardcover Rating, Hardcover Review Count |
-| **Comicvine** | Comicvine ID |
-| **Lubimyczytac** | Lubimyczytac ID, Lubimyczytac Rating |
-| **Ranobedb** | Ranobedb ID, Ranobedb Rating |
-| **Audible** | Audible ID, Audible Rating, Audible Review Count |
+| **Hardcover** | Hardcover ID, Hardcover Book ID, Hardcover Rating, Hardcover Rating Count |
+| **Comic Vine** | Comic Vine ID |
+| **Douban** | Douban ID, Douban Rating, Douban Rating Count |
+| **Lubimyczytać** | Lubimyczytać ID, Lubimyczytać Rating |
+| **RanobeDB** | RanobeDB ID, RanobeDB Rating |
+| **Audible** | Audible ID, Audible Rating, Audible Rating Count |
+| **Apple Books** | Apple Books ID, Apple Books Rating, Apple Books Rating Count |
 
 :::tip[Decluttering the UI]
 If you only use a few providers, disable the fields for providers you don't use. This keeps the metadata editor clean and focused on the information that matters to you.
@@ -151,7 +156,7 @@ If you only use a few providers, disable the fields for providers you don't use.
 
 ## Public Reviews
 
-Configure automatic downloading of user reviews from external platforms. Reviews can be fetched from Amazon, Goodreads, and Hardcover for offline access within Grimmory.
+Configure automatic downloading of user reviews from external platforms for offline access within Grimmory.
 
 <DocsImage src={"/img/metadata/public-reviews"} alt={"Public Reviews"} />
 ### Download Public Reviews
@@ -168,15 +173,15 @@ Each review provider can be individually enabled or disabled, and you can config
 
 | Source | Default State | Description |
 |--------|--------------|-------------|
+| **Douban** | Disabled | Community reviews from Douban |
 | **Amazon** | Enabled | User reviews from Amazon, pulled alongside other Amazon metadata |
 | **Goodreads** | Disabled | Community reviews from Goodreads |
-| **Hardcover** | Disabled | Reviews from the Hardcover reading community |
 
 ---
 
 ## Saving
 
-Click **Save Configurations** at the bottom of the page to persist all changes across every section. The button saves metadata persistence settings, provider configurations, field visibility, and review settings in a single operation.
+Click **Save Configurations** to save your metadata provider settings.
 
 ---
 

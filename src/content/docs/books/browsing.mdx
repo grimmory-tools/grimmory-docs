@@ -1,0 +1,88 @@
+---
+title: "Browsing"
+slug: docs/browsing
+sidebar:
+  label: "Browsing"
+  order: 0
+---
+
+import DocsImage from '../../../components/DocsImage.astro';
+import DocsIcon from '../../../components/DocsIcon.astro';
+
+Libraries, shelves, magic shelves, and **All Books** all share the same book browser. You can switch between **Grid** and **Table** views from the toolbar.
+
+<DocsImage src={"/img/grid/overview"} alt={"Book Browser in Grid View"} />
+
+---
+
+## View Options
+
+The **More Actions** menu (<DocsIcon name="ellipsis" label="three dots" />) in the toolbar controls how books are displayed:
+
+- **Size (`−` / `+`)**: Resizes cover cards in Grid view.
+- **Card Detail**: Adds a third line under each card's title and author in Grid view (such as rating, page count, or date added). Sorting by a field like Published Date or Rating shows that value on the card automatically.
+- **Collapse Series**: Groups books from the same series into a single entry showing the series name and book count.
+
+Default view settings and per-library or per-shelf overrides can be set in [View Preferences](/docs/view-preferences/).
+
+<DocsImage src={"/img/grid/card-detail"} alt={"View menu and Card Detail options"} />
+<DocsImage src={"/img/grid/series-collapsed"} alt={"Collapsed series in Grid View"} />
+
+---
+
+## Sorting
+
+The sort menu in the toolbar lists common fields first, with the rest under **Show All**. The arrow button next to it switches between ascending and descending order.
+
+To sort by more than one field, open **Multi-Sort** at the bottom of the menu to add fields, reorder them, and set each direction independently. Inside **Multi-Sort**, you can also check **Save as Default** to save that sort for the current library or shelf.
+
+<DocsImage src={"/img/grid/sort-dropdown"} alt={"Sort menu"} />
+
+---
+
+## Search and Filters
+
+The **Filter** button opens the search and filter panel. The search box at the top filters the page by title, author, series, genre, tag, ISBN, or ASIN.
+
+Each filter section can be expanded to pick values or set numeric ranges (like year, pages, or ratings).
+
+- **Exclude values**: Click **−** to exclude matching books from the page.
+- **Match Any / Match All**: Use the settings icon on a filter category to switch between matching any selected value (default) and requiring all of them. Applies to multi-item categories such as Genres and Tags. Filters across different categories are always combined, so books must match every active section.
+
+<DocsImage src={"/img/grid/match-options"} alt={"Filter panel with active filters, an excluded genre, and Match Any / Match All options"} />
+
+---
+
+## Book Menu
+
+Hovering over a book cover shows a **Read** or **Play** button. Open the book menu by clicking the ellipsis button on a cover, right-clicking on desktop, or long-pressing on mobile. Options include assigning shelves, read status, sending or downloading, metadata, progress reset, organizing files, and deletion.
+
+<DocsImage src={"/img/shelf/assign-single-book"} alt={"Book menu with Add to Shelf open"} />
+
+---
+
+## Table View
+
+**Table** view lists books in columns so you can scan and compare metadata.
+
+<DocsImage src={"/img/table/toggle-table-state"} alt={"Book Browser in Table View"} />
+
+- **Resizing and sorting**: Resize columns by dragging them (double-click to reset). Click a column header to sort by that field.
+- **Cell filters**: Clicking an author, series, or genre in a row filters the table by that value.
+- **Columns**: **More Actions → Columns** lets you show or hide fields, or reset to the default set.
+
+<DocsImage src={"/img/table/table-visible-columns"} alt={"Columns menu in Table View"} />
+
+---
+
+## Bulk Actions
+
+Select multiple books using the checkboxes on cards or rows, `Shift`+click for a range, or `Ctrl+A` / `Cmd+A` (**Select All**) to select every matching book. Press `Esc` to clear.
+
+Once books are selected, a floating bar appears at the bottom for shelves, read status, bulk editing (together or one by one), metadata and covers, organizing or attaching files, and deletion.
+
+<DocsImage src={"/img/table/table-select-all"} alt={"Selected rows and floating bulk action bar"} />
+
+:::danger[Permanent File Deletion]
+Deleting books permanently removes the files from disk, not just from Grimmory. Make sure you have backups before confirming.
+:::

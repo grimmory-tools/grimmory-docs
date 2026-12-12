@@ -14,7 +14,7 @@ Grimmory can scan a library for duplicate books and merge them together. When du
 
 ## Opening the Duplicate Finder
 
-Right-click (or click the three-dot icon) on any library in the sidebar or library header, then select **Find Duplicates**.
+Right-click (or click the three-dot icon) on any library in the sidebar or library header, then select **Manage Library → Find Duplicates**.
 
 <DocsImage src={"/img/duplicate-detection/library-menu"} alt={"Library Context Menu"} />
 This opens the **Find Duplicates** dialog, scoped to that library.
@@ -42,7 +42,7 @@ Expand the **Advanced** section to see and toggle individual detection signals:
 | Signal | How It Works |
 |--------|-------------|
 | **ISBN** | Matches books sharing the same ISBN-13. Automatically converts ISBN-10 to ISBN-13 for comparison. |
-| **External ID** | Matches books that share an identifier from Goodreads, Hardcover, Google Books, ASIN, Audible, or ComicVine. Uses a union-find algorithm, so if Book A and Book B share a Goodreads ID, and Book B and Book C share an Audible ID, all three are grouped together. |
+| **External ID** | Matches books that share an identifier from Goodreads, Hardcover, Google Books, ASIN, Audible, or ComicVine. Books linked through overlapping IDs are grouped together (if Book A and Book B share a Goodreads ID, and Book B and Book C share an Audible ID, all three appear in one group). |
 | **Title + Author** | Matches books with the same normalized title whose authors overlap. Title normalization strips whitespace and casing differences. Author comparison checks for name overlap between the two books. |
 | **Same Directory** | Matches books whose files live in the same directory within the library. |
 | **Filename** | Matches books whose filenames are similar after normalization (lowercased, underscores/hyphens replaced with spaces, special characters removed). |
@@ -67,13 +67,13 @@ Results appear as numbered groups. Each group contains two or more books that Gr
 | **Directory** | Files in the same folder |
 | **Filename** | Similar filenames |
 
-Each book in a group shows its cover, title, author(s), and format badge (EPUB, PDF, AZW3, etc.).
+Each book in a group shows its cover, title, author(s), and format badge (EPUB, PDF, AZW3, etc.). Groups with multiple copies of the same format show a **Same format** warning badge.
 
 ---
 
 ## Selecting a Target
 
-Every group has one book pre-selected as the **target**, indicated by the **TARGET** label and a highlighted row. The target is the book you want to keep. All other books in the group are "source" books whose files will be attached to the target.
+Every group has one book pre-selected as the target, marked **Use this book's details**. The target is the book you want to keep; all other books in the group are source books whose files will be attached to it.
 
 Grimmory picks the suggested target automatically based on:
 1. Format priority (EPUB is preferred over PDF, etc.)
@@ -90,13 +90,14 @@ You can change the target by clicking the radio button next to any other book in
 
 Click **Merge** on a group to merge the source books into the target. What happens:
 
-1. Source books' files are moved into the target book's directory
-2. The files become alternative formats on the target book
-3. If **Delete source books** is checked, the source book entries are removed from your library
+1. Source books' files are attached to the target book as alternative formats
+2. The duplicate book entries are removed
+
+If you would rather delete specific duplicates instead of merging their files, check the boxes next to the copies you want to remove and click **Delete**.
 
 ### Merging All Groups
 
-Click **Merge All** at the top right to process every group at once. A progress indicator shows how many groups have been processed. After completion, a summary shows how many merges succeeded or failed.
+Click **Merge All** at the top right to process every group at once. A progress indicator shows how many groups have been processed.
 
 ### Dismissing a Group
 
@@ -104,18 +105,9 @@ Click **Dismiss** on any group to skip it. The group is hidden from the results 
 
 ---
 
-## Delete Source Books
+## Moving Files During Merge
 
-The **Delete source books** checkbox (enabled by default) controls what happens to source books after a merge:
-
-| Setting | Behavior |
-|---------|----------|
-| **Checked** | Source books are deleted from the library after their files are attached to the target |
-| **Unchecked** | Source books remain in the library but lose their file associations |
-
-:::note[Files Are Moved, Not Copied]
-During a merge, source book files are physically moved to the target book's directory. The source books' original directories are cleaned up if empty.
-:::
+Checking **Move all files to match your file naming pattern** moves merged files into the directory structure defined by your library's naming pattern (cleaning up empty folders afterward). This option is required when merging duplicates located in different library folders.
 
 ---
 

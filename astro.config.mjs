@@ -12,6 +12,14 @@ export default defineConfig({
       status: 302,
       destination: "/docs/getting-started/"
     },
+    "/docs/book-browser/grid/": {
+      status: 301,
+      destination: "/docs/browsing/"
+    },
+    "/docs/book-browser/table/": {
+      status: 301,
+      destination: "/docs/browsing/#table-view"
+    },
   },
   fonts: [
     {

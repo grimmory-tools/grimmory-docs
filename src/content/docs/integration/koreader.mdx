@@ -15,24 +15,24 @@ Read a few chapters on your e-reader, push the progress, and it shows up in Grim
 Grimmory matches books by file content hash, so the same physical file must exist in both places. In practice this means KOReader needs to have downloaded the book from Grimmory (typically via OPDS) so the file bytes match. A book sideloaded from a different source won't produce the same hash, and progress won't link up.
 
 :::tip[Sync with Grimmory Reader]
-By default, KOReader progress and the built-in Grimmory web reader progress are tracked independently (they use different position formats). You can optionally enable **Sync reading progress with Grimmory eBook Reader** in the KOReader settings on the Devices page, which converts KOReader's XPointer positions to EPUB CFI so your web reader picks up where you left off. This conversion is approximate and may update by chapter rather than exact page.
+When KOReader sync is enabled, progress syncs automatically both ways between KOReader and Grimmory's web reader. Because the two readers track positions differently, synced positions may land at the start of the chapter rather than the exact page.
 :::
 
 ---
 
 ## Step 1: Configure KOReader Sync in Grimmory
 
-Go to **Settings > Devices** in Grimmory. You'll see the **KOReader Settings** section with an enable toggle, an API path, and username/password fields.
+Go to **Settings > Devices** in Grimmory. You'll see the **KOReader Sync Configuration** section with an enable toggle, an API path, and username/password fields.
 
 1. Click **Edit** to unlock the credential fields
 
-<DocsImage src={"/img/koreader/device-settings"} alt={"Grimmory Settings > Devices page showing KOReader Settings with Enable toggle, API Path, Username, and Password fields with an Edit button"} />
+<DocsImage src={"/img/koreader/device-settings"} alt={"Grimmory Settings > Devices page showing KOReader Sync Configuration with Enable toggle, API Path, Username, and Password fields with an Edit button"} />
 2. Enter a **username** and **password** for KOReader to authenticate with (these are KOReader-specific credentials, separate from your Grimmory login)
 3. Click **Save**
 4. Toggle **Enable KOReader Sync** on
 5. Copy the **KOReader API Path** shown (e.g., `http://192.168.0.2:6060/api/koreader`). You'll need this in KOReader.
 
-<DocsImage src={"/img/koreader/credentials-setup"} alt={"KOReader Settings with sync enabled, API path populated, username and password filled in"} />
+<DocsImage src={"/img/koreader/credentials-setup"} alt={"KOReader Sync Configuration with sync enabled, API path populated, username and password filled in"} />
 :::note[Permissions]
 Only users with the **KOReader Sync** permission can use this feature. Admins have it by default. To grant it to other users, go to **Settings > Users** and enable the **KOReader Sync** checkbox on their row.
 :::
@@ -68,9 +68,9 @@ KOReader can sync automatically. Enable **Automatically keep documents in sync**
 
 ## Viewing Synced Progress
 
-KOReader progress appears on the book's detail page in Grimmory as **KOReader Progress** with a percentage and a green progress indicator.
+KOReader progress appears on the book's detail page in Grimmory as **KOReader Progress** with a percentage and progress indicator.
 
-<DocsImage src={"/img/koreader/synced-progress"} alt={"Book detail page for Digital Fortress showing KOReader Progress at 21.1% alongside Grimmory Progress and other metadata"} />
+<DocsImage src={"/img/koreader/synced-progress"} alt={"Book detail page for The Time Machine showing KOReader Progress at 47.5% alongside other metadata"} />
 Click the reset icon next to the KOReader progress to clear it in Grimmory. This does not affect the reading position stored on your KOReader device.
 
 ---

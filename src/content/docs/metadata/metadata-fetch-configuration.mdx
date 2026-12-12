@@ -38,18 +38,20 @@ Grimmory integrates with the following providers:
 
 | Provider | Strengths |
 |----------|-----------|
+| **Open Library** | Broad open book catalog and identifiers |
 | **Amazon** | High-quality covers, comprehensive catalog, ratings and reviews |
+| **Goodreads** | Community ratings, excellent series data, comprehensive genres |
 | **Google Books** | Detailed publisher descriptions, accurate ISBNs, broad coverage |
-| **GoodReads** | Community ratings, excellent series data, comprehensive genres |
 | **Hardcover** | Modern releases, moods and tags, community-driven data |
-| **Comicvine** | Specialized comic book and graphic novel metadata |
+| **Comic Vine** | Specialized comic book and graphic novel metadata |
 | **Douban** | Asian literature (Chinese, Japanese, Korean titles) |
-| **Lubimyczytac** | Polish literature and book ratings |
-| **Ranobedb** | Light novels and web novel metadata |
+| **Lubimyczytać** | Polish literature and book ratings |
+| **RanobeDB** | Light novels and web novel metadata |
 | **Audible** | Audiobook-specific metadata, narrator info, ratings |
+| **Apple Books** | Ebook and audiobook metadata and ratings |
 
 :::note[Provider Availability]
-Some providers (Hardcover, Comicvine, Ranobedb, Douban) are disabled by default. Enable them in **Settings > Metadata 1** before they appear in the priority dropdowns.
+Enable providers in **Settings > Metadata 1** before assigning them to priority slots.
 :::
 
 ---
@@ -101,31 +103,19 @@ Every enabled standard field must have at least one provider assigned (P1, P2, P
 
 Below the priority grid, a separate section lists fields that are unique to specific providers. These fields don't use the priority system because they can only come from one source.
 
-Simply check or uncheck each field to enable or disable it:
+Check or uncheck each field to enable or disable it:
 
-**Amazon:**
-- Amazon ASIN, Amazon Rating, Amazon Review Count
-
-**Google:**
-- Google Books ID
-
-**GoodReads:**
-- Goodreads ID, Goodreads Rating, Goodreads Review Count
-
-**Hardcover:**
-- Hardcover ID, Hardcover Rating, Hardcover Review Count, Moods, Tags
-
-**Comicvine:**
-- Comicvine ID
-
-**Lubimyczytac:**
-- Lubimyczytac ID, Lubimyczytac Rating
-
-**Ranobedb:**
-- Ranobedb ID, Ranobedb Rating
-
-**Audible:**
-- Audible ID, Audible Rating, Audible Review Count
+- **Open Library:** Open Library ID
+- **Amazon:** Amazon ASIN, Amazon Rating, Amazon Rating Count
+- **Goodreads:** Goodreads ID, Goodreads Rating, Goodreads Rating Count
+- **Google Books:** Google Books ID
+- **Hardcover:** Hardcover ID, Hardcover Book ID, Hardcover Rating, Hardcover Rating Count, Moods (Hardcover), Tags (Hardcover)
+- **Comic Vine:** Comic Vine ID
+- **Douban:** Douban ID, Douban Rating, Douban Rating Count
+- **Lubimyczytać:** Lubimyczytać ID, Lubimyczytać Rating
+- **RanobeDB:** RanobeDB ID, RanobeDB Rating
+- **Audible:** Audible ID, Audible Rating, Audible Rating Count
+- **Apple Books:** Apple Books ID, Apple Books Rating, Apple Books Rating Count
 
 ---
 
@@ -245,7 +235,7 @@ Override for an audiobook library:
 | **P3** | Amazon |
 | **P4** | Unset |
 
-Enable Audible ID, Audible Rating, and Audible Review Count.
+Enable Audible ID, Audible Rating, and Audible Rating Count.
 
 ### Polish Literature (Override)
 
@@ -268,4 +258,4 @@ Enable Lubimyczytac ID and Lubimyczytac Rating.
 - Library overrides take full precedence. When a library has custom settings, the global defaults are not used as a fallback for individual fields within that configuration.
 - The configuration is used by all metadata fetch operations: Auto Fetch, Custom Fetch, and the Refresh Metadata system task.
 - Provider-specific fields (ratings, IDs, moods, tags) are only fetched when their parent provider is queried for at least one standard field.
-- Disabling a provider in **Settings > Metadata 1** removes it from all priority dropdowns. Re-enabling it does not restore previous priority assignments.
+- Disabling a provider in **Settings > Metadata 1** keeps its existing priority assignments intact so re-enabling it restores them.

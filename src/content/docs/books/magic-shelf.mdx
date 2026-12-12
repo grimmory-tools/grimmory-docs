@@ -20,8 +20,6 @@ Each Magic Shelf is defined by a **rule tree**, a set of conditions organized in
 - **Groups** combine rules with `AND` (all must match) or `OR` (any can match).
 - **Nesting** allows groups inside groups for complex logic like *(Fantasy AND Unread) OR (Sci-Fi AND Rating > 4)*.
 
-Evaluation happens entirely in the browser, so there are no server round-trips for filtering.
-
 ---
 
 ## Creating a Magic Shelf
@@ -98,7 +96,7 @@ Magic Shelves can filter on any of the following book metadata fields, organized
 | Field | Key | Type | Description |
 |---|---|---|---|
 | Metadata Score | `metadataScore` | Decimal (0-100) | Grimmory's metadata match confidence |
-| Metadata Presence | `metadataPresence` | Composite | Check whether a specific metadata field is populated or empty. Uses `Has`/`Has Not` operators with a sub-selector of ~45 metadata fields |
+| Metadata Presence | `metadataPresence` | Composite | Check whether a specific metadata field is populated or empty. Uses `Has`/`Has Not` operators with a selector for individual metadata fields |
 
 ### Ratings & Reviews
 
@@ -114,7 +112,9 @@ Magic Shelves can filter on any of the following book metadata fields, organized
 | Audible Rating | `audibleRating` | Decimal (0-5) | Audible average rating |
 | Audible Reviews | `audibleReviewCount` | Number | Audible review count |
 | RanobeDB Rating | `ranobedbRating` | Decimal (0-5) | RanobeDB average rating |
-| Lubimyczytac Rating | `lubimyczytacRating` | Decimal (0-5) | Lubimyczytac average rating |
+| Lubimyczytać Rating | `lubimyczytacRating` | Decimal (0-5) | Lubimyczytać average rating |
+| Douban Rating | `doubanRating` | Decimal (0-5) | Douban average rating |
+| Douban Rating Count | `doubanReviewCount` | Number | Douban rating count |
 
 ### Tags & Moods
 
@@ -208,7 +208,7 @@ Used with `seriesStatus`, `seriesGaps`, `seriesPosition`, and `metadataPresence`
 **Series Gaps values:** `any_gap`, `missing_first`, `missing_latest`, `duplicate_number`
 **Series Position values:** `first_in_series`, `last_in_series`, `next_unread`
 
-**Metadata Presence values:** Any metadata field key from the sub-selector dropdown, including: `title`, `subtitle`, `description`, `thumbnailUrl`, `publisher`, `publishedDate`, `language`, `pageCount`, `authors`, `categories`, `moods`, `tags`, `seriesName`, `seriesNumber`, `seriesTotal`, `isbn13`, `isbn10`, `asin`, `ageRating`, `contentRating`, `personalRating`, `amazonRating`, `goodreadsRating`, `hardcoverRating`, `ranobedbRating`, `lubimyczytacRating`, `audibleRating`, `amazonReviewCount`, `goodreadsReviewCount`, `hardcoverReviewCount`, `audibleReviewCount`, `goodreadsId`, `hardcoverId`, `googleId`, `audibleId`, `lubimyczytacId`, `ranobedbId`, `comicvineId`, `narrator`, `abridged`, `audiobookDuration`, `comicCharacters`, `comicTeams`, `comicLocations`, `comicPencillers`, `comicInkers`, `comicColorists`, `comicLetterers`, `comicCoverArtists`, `comicEditors`
+**Metadata Presence values:** Any metadata field key from the sub-selector dropdown, including: `title`, `subtitle`, `description`, `thumbnailUrl`, `publisher`, `publishedDate`, `language`, `pageCount`, `authors`, `categories`, `moods`, `tags`, `seriesName`, `seriesNumber`, `seriesTotal`, `isbn13`, `isbn10`, `asin`, `ageRating`, `contentRating`, `personalRating`, `amazonRating`, `goodreadsRating`, `hardcoverRating`, `doubanRating`, `ranobedbRating`, `lubimyczytacRating`, `audibleRating`, `amazonReviewCount`, `goodreadsReviewCount`, `hardcoverReviewCount`, `doubanReviewCount`, `audibleReviewCount`, `goodreadsId`, `hardcoverId`, `googleId`, `doubanId`, `audibleId`, `lubimyczytacId`, `ranobedbId`, `comicvineId`, `narrator`, `abridged`, `audiobookDuration`, `comicCharacters`, `comicTeams`, `comicLocations`, `comicPencillers`, `comicInkers`, `comicColorists`, `comicLetterers`, `comicCoverArtists`, `comicEditors`
 
 ---
 
