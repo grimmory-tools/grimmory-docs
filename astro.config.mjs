@@ -1,12 +1,14 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightOpenAPI, { createOpenAPISidebarGroup } from 'starlight-openapi';
+import tailwindcss from '@tailwindcss/vite';
 
 const apiSidebarGroup = createOpenAPISidebarGroup();
 
 export default defineConfig({
   site: 'https://grimmory.org',
   trailingSlash: "always",
+  scopedStyleStrategy: 'where',
   redirects: {
     "/docs": {
       status: 302,
@@ -20,6 +22,9 @@ export default defineConfig({
       status: 301,
       destination: "/docs/browsing/#table-view"
     },
+  },
+  vite: {
+    plugins: [tailwindcss()],
   },
   fonts: [
     {

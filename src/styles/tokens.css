@@ -630,7 +630,7 @@
   }
 }
 
-starlight-menu-button button {
+.sl-menu-button {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -640,6 +640,6 @@ starlight-menu-button button {
   justify-content: center;
 }
 
-starlight-menu-button button :is(.open-menu, .close-menu) {
+.sl-menu-button :is(.open-menu, .close-menu) {
   flex-shrink: 0;
 }
