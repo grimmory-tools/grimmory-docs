@@ -37,6 +37,7 @@ export default defineConfig({
       title: 'Grimmory',
       favicon: '/favicon.png',
       customCss: ['./src/styles/tokens.css', './src/styles/openapi.css', './src/styles/search.css'],
+      routeMiddleware: './src/routeData.ts',
       components: {
         Head: './src/components/Head.astro',
         Hero: './src/components/Hero.astro',
